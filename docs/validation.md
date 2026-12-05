@@ -1,7 +1,7 @@
 # Phase 1 validation
 
 ## Provenance
-The original `phase1.py` from `Print_Inspection_Phase1.zip` was imported without algorithmic changes. Git blob SHA: `25f947d156c15588d7d63650cb24ee9040f8ed77`.
+The project originated in `Print_Inspection_Phase1.zip`. This release preserves `phase1.py` from the reviewed private source at commit `625e11a26faec20062fa707344c0faf05d7571fc`. The preserved file has Git blob SHA `8d1a16dc66a26f514dbfd73e863a6debd52b79bb`.
 
 The archived synthetic results are recorded in [phase1-results.csv](phase1-results.csv).
 
@@ -20,4 +20,8 @@ The dataset audit identifies exact pixel duplicates across splits, but not near-
 
 ## Verified publication scope
 
-A fresh Linux Python 3.12 environment reproduced the 12 archived non-timing rows and passed all three unit tests and `pip check`. The verified direct versions were NumPy 2.5.5, opencv-python 5.1.0.95, Pillow 13.0.0, and scikit-image 0.26.0. The installed closure additionally resolved SciPy, ImageIO, tifffile, packaging, NetworkX and lazy-loader. Review wheel notices separately before bundling binaries. This source-only repository asks reviewers to install the dependencies independently. The [candidate dataset](https://doi.org/10.5281/zenodo.15318946) is an external research input only. The included PNG and metrics are generated synthetic evidence.
+On Linux with Python 3.12, an independent run reproduced all 12 non-timing rows with NumPy 2.3.5, OpenCV 4.13.0.92, Pillow 12.3.0 and scikit-image 0.26.0. `requirements.txt` records the full installed closure. All three tests and `pip check` passed. The synthetic regression test compares every non-timing field with the archived CSV.
+
+The floating dependency versions resolved to OpenCV 5.1.0.95 and changed three rows in the illumination and translation experiments. The verified set is pinned for reproducible evaluation. No algorithm was changed to recover the archived values.
+
+This source-only repository asks reviewers to install dependencies independently. The [candidate dataset](https://doi.org/10.5281/zenodo.15318946) is an external research input only. The included PNG and metrics are generated synthetic evidence.

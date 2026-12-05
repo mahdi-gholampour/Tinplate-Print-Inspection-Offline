@@ -46,7 +46,7 @@ Known-shift correction reduced translation-only false positives to zero. All 12 
 
 ## Reproduce the offline verification
 
-Run in an isolated compatible Python environment, from the repository root. No research files or live credentials are needed for these software checks.
+Run from the repository root in an isolated Python 3.12 environment. The requirements are pinned to reproduce the archived non-timing metrics. No research files or live credentials are needed for these software checks.
 
 ```bash
 python -m pip install -r requirements.txt
