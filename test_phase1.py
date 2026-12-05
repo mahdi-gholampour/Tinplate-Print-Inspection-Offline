@@ -19,7 +19,18 @@ class SyntheticInspectionTest(unittest.TestCase):
                 synthetic(Path(folder))
             with (Path(folder) / 'synthetic_metrics.csv').open() as stream:
                 rows = {(r['case'], r['mode']): r for r in csv.DictReader(stream)}
+            reference_path = Path(__file__).with_name('docs') / 'phase1-results.csv'
+            with reference_path.open() as stream:
+                archived = {(r['case'], r['mode']): r for r in csv.DictReader(stream)}
+
+            def without_timing(results):
+                return {
+                    case: {key: value for key, value in row.items() if key != 'elapsed_ms'}
+                    for case, row in results.items()
+                }
+
             self.assertEqual(len(rows), 12)
+            self.assertEqual(without_timing(rows), without_timing(archived))
             self.assertEqual(int(rows['identical', 'raw']['fp']), 0)
             for case in ('ink_spot', 'scratch'):
                 self.assertEqual(float(rows[case, 'raw']['iou']), 1.0)

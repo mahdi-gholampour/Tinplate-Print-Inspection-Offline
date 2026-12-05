@@ -1,4 +1,13 @@
-numpy>=1.26
-opencv-python>=4.9
-Pillow>=10
-scikit-image>=0.23
+# Direct dependencies for the archived metric baseline.
+numpy==2.3.5
+opencv-python==4.13.0.92
+Pillow==12.3.0
+scikit-image==0.26.0
+
+# Transitive dependencies from the verified Linux Python 3.12 environment.
+ImageIO==2.38.2
+lazy-loader==0.6
+networkx==3.7
+packaging==26.4
+scipy==1.18.1
+tifffile==2026.11.26
