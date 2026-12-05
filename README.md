@@ -1,38 +1,36 @@
 # Tinplate Print Inspection Offline
 
-[![Offline verification](https://github.com/mahdi-gholampour/Tinplate-Print-Inspection-Offline/actions/workflows/offline-verification.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/Tinplate-Print-Inspection-Offline/actions/workflows/offline-verification.yml)
+Compare a printed metal package with its reference artwork. A print-quality engineer can inspect the localized evidence behind a flag and see when lighting or alignment makes a simple color threshold unreliable.
 
-![Engineering overview and recorded evidence](assets/engineering-overview.svg)
+[Read the two cases](#what-the-inspection-shows) · [Measured CSV](docs/showcase/measured-metrics.csv) · [Engineering case study](docs/engineering-case-study.md)
 
-A controlled research prototype for comparing printed metal packaging with reference artwork. It studies measurable color differences, localized defect masks and the acquisition effects that can create false alarms.
+**Two controlled inputs, two different conclusions.** An ink spot is localized exactly on the synthetic fixture. A darker exposure alone flags **66,868 non-defect pixels**. Review the acquisition conditions before treating a mask as a print defect.
 
-**[Engineering case study](docs/engineering-case-study.md)** · [Technical setup and dataset audit](ENGINEERING_NOTES.md) · [Metrics](docs/phase1-results.csv) · [Validation](docs/validation.md)
+## What the inspection shows
 
-## Engineering highlights
+### Ink spot
 
-- Paired-image and binary-mask audit with file integrity, dimensions and cross-split exact duplicate checks.
-- Pixel-wise CIEDE2000 baseline using CIELAB conversion and thresholded difference maps.
-- Controlled ground-truth masks for ink spots, scratches and localized color variation.
-- Registration and lighting sensitivity experiments distinguish print deviations from acquisition effects.
+![Actual synthetic print experiment showing reference, target, CIEDE2000 map, ground-truth mask, prediction and measured ink-spot result](docs/showcase/ink_spot.webp)
 
-## Architecture
+**81 TP · 0 FP · 0 FN · IoU 1.0000.** The target contains a deliberately added spot with a known mask. [Archived result rows](docs/phase1-results.csv).
 
-```mermaid
-flowchart LR
-    A[Reference and target] --> B[CIELAB conversion]
-    B --> C[CIEDE2000 map]
-    C --> D[Thresholded mask]
-    D --> E[IoU and false-positive rate]
-    F[Ground-truth mask] --> E
-```
+### Lighting change without a print defect
 
-**Technology:** Python · NumPy · OpenCV · Pillow · scikit-image · CIELAB/CIEDE2000
+![Actual darker target beside the unchanged reference, color difference across the sheet, empty ground truth and 66868 falsely flagged pixels](docs/showcase/illumination_only.webp)
+
+**66,868 FP · 72.6794% false-positive pixel rate.** The ground-truth mask is empty. The change in lighting is enough to trigger the same threshold across much of the image.
+
+Each figure uses full-resolution synthetic outputs from the public run `b70ffb4`: reference, target, per-pixel ΔE00, ground truth, binary prediction and measured result. The preview color scale clips display at ΔE00 12; the threshold and measurements use the actual values. Metrics exclude a 5 px border. All 12 non-timing rows matched the archived CSV on rerun. [Original small gallery](assets/synthetic-demo.png) · [Validation and limitations](docs/validation.md).
+
+## How it works
+
+The paired-image audit checks triplet integrity, dimensions, binary masks and exact cross-split duplicates. For inspection, the tool converts both images to CIELAB, calculates CIEDE2000 and thresholds the difference map at ΔE00 > 5. Ground truth provides IoU and the false-positive rate. A separate controlled case shifts the target by known offsets. Applying the known inverse shift removes the measured false positives in that case.
+
+[Implementation](phase1.py) · [Dataset audit method](ENGINEERING_NOTES.md) · [Technical validation](docs/validation.md)
+
+The research context is Mohammad Mahdi Gholampour’s institute work on tinplate print inspection, including implementation and data and annotation review. The evidence on this page is the packaged synthetic reproduction.
 
 ## Evidence & evaluation
-
-![Actual synthetic outputs: target, ground truth and predicted mask](assets/synthetic-demo.png)
-
-*Controlled synthetic output from the original experiment.*
 
 | Synthetic condition | Raw IoU | Raw false-positive rate |
 |---|---:|---:|
@@ -43,6 +41,21 @@ flowchart LR
 | Illumination only | 0.0000 | 72.6794% |
 
 Known-shift correction reduced translation-only false positives to zero. All 12 non-timing rows matched the archived results on rerun. These are controlled synthetic outcomes; see [full metrics](docs/phase1-results.csv) and [validation](docs/validation.md).
+
+Work/Codex ran the packaged synthetic experiment and checked the non-timing rows against the archived measurements. The candidate gallery illustrates those runs. Licensing and publication limits for the original research and dependencies are summarized below.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    A[Reference and target] --> B[CIELAB conversion]
+    B --> C[CIEDE2000 map]
+    C --> D[Thresholded mask]
+    D --> E[IoU and false-positive rate]
+    F[Ground-truth mask] --> E
+```
+
+**Technology:** Python · NumPy · OpenCV · Pillow · scikit-image · CIELAB/CIEDE2000
 
 ## Reproduce the offline verification
 
