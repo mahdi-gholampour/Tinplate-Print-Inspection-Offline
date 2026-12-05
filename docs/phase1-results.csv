@@ -1,0 +1,13 @@
+case,mode,tp,fp,fn,iou,false_positive_rate,mean_delta_e00,elapsed_ms
+identical,raw,0,0,0,,0.0,0.0,22.98
+identical,known_translation_corrected,0,0,0,,0.0,0.0,16.17
+ink_spot,raw,81,0,0,1.0,0.0,0.0725,16.38
+ink_spot,known_translation_corrected,81,0,0,1.0,0.0,0.0725,16.16
+scratch,raw,378,0,0,1.0,0.0,0.194,17.2
+scratch,known_translation_corrected,378,0,0,1.0,0.0,0.194,16.8
+local_color_change,raw,970,0,5,0.9949,0.0,0.0762,17.68
+local_color_change,known_translation_corrected,970,0,5,0.9949,0.0,0.0762,16.37
+illumination_only,raw,0,66868,0,0.0,0.726794,6.3208,16.26
+illumination_only,known_translation_corrected,0,66868,0,0.0,0.726794,6.3208,16.54
+translation_only,raw,0,10957,0,0.0,0.119093,4.9579,15.98
+translation_only,known_translation_corrected,0,0,0,,0.0,0.0,19.78
