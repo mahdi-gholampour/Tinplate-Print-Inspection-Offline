@@ -1,0 +1,34 @@
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+# Local artifacts
+.DS_Store
+__MACOSX/
+.idea/
+.vscode/
+data/
+datasets/
+outputs/
+checkpoints/
+weights/
+*.pt
+*.pth
+*.onnx
+*.log
+tempfiles/
+
+# Locally generated inspection artifacts
+synthetic_output*/
+audit_output*/
